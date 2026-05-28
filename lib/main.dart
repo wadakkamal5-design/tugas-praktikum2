@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'travel_go_screen.dart';
+import 'profile_screen.dart'; // 1. Import f
 
 void main() {
   runApp(const MyPabApp());
@@ -30,8 +31,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   // Daftar halaman yang diakses melalui Bottom Navigation Bar
   final List<Widget> _pages = [
     const HomeTab(),
-    const KamarTab(), // Mengganti MovieTab menjadi KamarTab
-    const ProfileTab(),
+    const KamarTab(),
+    const ProfileScreen(), // 2. Ganti Dummy ProfileTab dengan ProfileScreen() asli
   ];
 
   @override
@@ -47,7 +48,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             _currentIndex = index;
           });
         },
-        backgroundColor: const Color(0xFF1D2736), // Warna navy gelap sesuai gambar
+        backgroundColor: const Color(0xFF1D2736),
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.white60,
         type: BottomNavigationBarType.fixed,
@@ -59,8 +60,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.bed_rounded, size: 28), // Ikon diganti menjadi tempat tidur (Kamar)
-            label: 'Kamar',                         // Label diganti menjadi Kamar
+            icon: Icon(Icons.bed_rounded, size: 28),
+            label: 'Kamar',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline, size: 28),
@@ -72,9 +73,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 }
 
-// --- KONTEN HALAMAN UNTUK MASING-MASING TAB ---
+// --- KONTEN HALAMAN UNTUK TAB HOME & KAMAR ---
 
-// Tab 1: Home (Welcome Screen Utama)
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
 
@@ -182,7 +182,6 @@ class HomeTab extends StatelessWidget {
   }
 }
 
-// Tab 2: Halaman Kamar (Baru)
 class KamarTab extends StatelessWidget {
   const KamarTab({super.key});
 
@@ -191,21 +190,6 @@ class KamarTab extends StatelessWidget {
     return const Center(
       child: Text(
         'Kamar Screen',
-        style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black),
-      ),
-    );
-  }
-}
-
-// Tab 3: Halaman Profile
-class ProfileTab extends StatelessWidget {
-  const ProfileTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text(
-        'Profile Screen',
         style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.black),
       ),
     );
